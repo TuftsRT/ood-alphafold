@@ -4,37 +4,37 @@
 module purge
 
 # Go to workding directory
-work_dir=<%= context.workdir %>
+work_dir="<%= context.workdir.to_s.strip %>"
 
 if [ ! -d "$work_dir" ]
 then
 	echo "$work_dir does not exist."
-	mkdir -p $work_dir
+	mkdir -p "$work_dir"
 fi
-cd $work_dir
+cd "$work_dir"
 
 
 # Pipeline parameters
 database=<%= context.database %>
 database_path="/cluster/tufts/biocontainers/datasets/alphafold"
-input_fasta_paths=<%= context.fasta_paths %>
-output_dir=<%= context.output_dir %>
+input_fasta_paths="<%= context.fasta_paths.to_s.strip %>"
+output_dir="<%= context.output_dir.to_s.strip %>"
 use_precomputed_msas=<%= context.use_precomputed_msas %>
 models_to_relax="<%= context.models_to_relax %>"
 model_preset="<%= context.model_preset %>" 
 run_relax="<%= context.run_relax %>"
-max_template_date=<%= context.max_template_date %>
+max_template_date="<%= context.max_template_date.to_s.strip %>"
 extra_parameters="<%= context.extra_parameters %>"
-sequence_1_input="<%= context.sequence1 %>"
-sequence_2_input="<%= context.sequence2 %>"
-sequence_3_input="<%= context.sequence3 %>"
-sequence_4_input="<%= context.sequence4 %>"
-sequence_5_input="<%= context.sequence5 %>"
-sequence_6_input="<%= context.sequence6 %>"
-sequence_7_input="<%= context.sequence7 %>"
-sequence_8_input="<%= context.sequence8 %>"
-sequence_9_input="<%= context.sequence9 %>"
-sequence_10_input="<%= context.sequence10 %>"
+sequence_1_input="<%= context.sequence1.to_s.strip %>"
+sequence_2_input="<%= context.sequence2.to_s.strip %>"
+sequence_3_input="<%= context.sequence3.to_s.strip %>"
+sequence_4_input="<%= context.sequence4.to_s.strip %>"
+sequence_5_input="<%= context.sequence5.to_s.strip %>"
+sequence_6_input="<%= context.sequence6.to_s.strip %>"
+sequence_7_input="<%= context.sequence7.to_s.strip %>"
+sequence_8_input="<%= context.sequence8.to_s.strip %>"
+sequence_9_input="<%= context.sequence9.to_s.strip %>"
+sequence_10_input="<%= context.sequence10.to_s.strip %>"
 num_multimer_predictions_per_model=<%= context.num_multimer_predictions_per_model %>
 
 if [[ <%= context.version %> == *"2.3.1"* ]]
